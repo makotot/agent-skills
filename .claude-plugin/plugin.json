@@ -1,0 +1,8 @@
+{
+  "name": "agent-skills",
+  "description": "A collection of agent skills for everyday software development",
+  "author": {
+    "name": "makotot"
+  },
+  "license": "MIT"
+}

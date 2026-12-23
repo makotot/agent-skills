@@ -1,0 +1,14 @@
+{
+  "name": "makotot",
+  "description": "Agent skills by makotot",
+  "owner": {
+    "name": "makotot"
+  },
+  "plugins": [
+    {
+      "name": "agent-skills",
+      "source": "./",
+      "description": "A collection of agent skills for everyday software development"
+    }
+  ]
+}
