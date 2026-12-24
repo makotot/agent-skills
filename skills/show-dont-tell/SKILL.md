@@ -1,9 +1,9 @@
 ---
-name: no-wall-of-text
+name: show-dont-tell
 description: Reorganizes complex or long content by cutting it to what the user needs now and replacing prose with diagrams, tables, lists, emoji, and animation. Use when the user says a response is too long, dense, or hard to read, or asks to simplify, organize, or diagram an explanation.
 ---
 
-# No Wall of Text
+# Show, Don't Tell
 
 The user finds prose a chore and stops reading at the third line. Reduce the complexity of the content first, then choose its form. Formatting alone does not make complex content readable.
 
