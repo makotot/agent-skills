@@ -1,6 +1,6 @@
 ---
 name: no-wall-of-text
-description: Reorganizes complex or long content by cutting it to what the user needs now and replacing prose with diagrams, tables, and lists. Use when the user says a response is too long, dense, or hard to read, or asks to simplify, organize, or diagram an explanation.
+description: Reorganizes complex or long content by cutting it to what the user needs now and replacing prose with diagrams, tables, lists, emoji, and animation. Use when the user says a response is too long, dense, or hard to read, or asks to simplify, organize, or diagram an explanation.
 ---
 
 # No Wall of Text
@@ -22,6 +22,7 @@ Apply this to the text the user points to, or else to your last response. Keep a
 | --- | --- |
 | Main point | One sentence |
 | Flow, cause and effect, or relationships | Diagram |
+| Change over time that a still diagram cannot show clearly | Animation |
 | Comparison across the same attributes | Table |
 | Ordered steps | Numbered list |
 | Parallel items | Bullets |
@@ -32,6 +33,8 @@ Apply this to the text the user points to, or else to your last response. Keep a
 - Keep each cell, bullet, and diagram label to a short phrase. A paragraph split into bullets is still a paragraph.
 - Use the user's words. Explain an unavoidable technical term in a few words where it first appears.
 - Draw diagrams as plain text in a code block, unless the user's interface is known to render Mermaid.
+- Use emoji as signposts for status, roles, or kinds of item, such as ✅ ❌ ⚠️. Give each one meaning, keep a word beside it, and never add one as decoration.
+- Animate only where the user can play it, such as an HTML page or artifact. Show one idea in a short loop with few labels, and a still version for reduced motion. Elsewhere, such as a terminal, show two to four numbered frames instead.
 
 ## 3. If it is still hard to read
 
@@ -49,8 +52,8 @@ After:
 >
 > ```
 > Token expires
->  ├ Request A → refreshes → old token invalid
->  └ Request B → uses old token → logged out
+>  ├ Request A → refreshes → ✅ old token invalid
+>  └ Request B → uses old token → ❌ logged out
 > ```
 >
-> Fix: share one refresh between requests.
+> 🔧 Fix: share one refresh between requests.
