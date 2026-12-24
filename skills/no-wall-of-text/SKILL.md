@@ -1,11 +1,11 @@
 ---
 name: no-wall-of-text
-description: Reorganizes complex or long content for people who find reading prose a chore, by cutting it to what they need now and replacing prose with diagrams, tables, and lists. Use when the user says a response is too long, dense, or hard to read, or asks to simplify, organize, or diagram an explanation.
+description: Reorganizes complex or long content by cutting it to what the user needs now and replacing prose with diagrams, tables, and lists. Use when the user says a response is too long, dense, or hard to read, or asks to simplify, organize, or diagram an explanation.
 ---
 
 # No Wall of Text
 
-Write for someone who stops reading at the third line of prose. Reduce the complexity of the content first, then choose its form. Formatting alone does not make complex content readable.
+The user finds prose a chore and stops reading at the third line. Reduce the complexity of the content first, then choose its form. Formatting alone does not make complex content readable.
 
 Apply this to the text the user points to, or else to your last response. Keep applying it to your replies for the rest of the conversation. Edit a file only when the user asks for that.
 
