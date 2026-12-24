@@ -9,6 +9,7 @@ A collection of skills for [Claude Code](https://code.claude.com/docs).
 | Skill | Description |
 | --- | --- |
 | [better-code-comments](skills/better-code-comments/SKILL.md) | Improves the readability of code comments touched by the current git diff, without changing code |
+| [show-dont-tell](skills/show-dont-tell/SKILL.md) | Reorganizes complex or long output into diagrams, tables, lists, emoji, and animation |
 
 ## Installation
 
