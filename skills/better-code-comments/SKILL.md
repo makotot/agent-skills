@@ -32,7 +32,7 @@ Use the first row that matches:
 | Contradicts the code, and it is unclear which is right | Report only; the code may be the bug |
 | Public API documentation | Rewrite if unclear; do not delete |
 | Only restates the code or narrates its history | Delete |
-| Useful, but wordy, vague, or ambiguously placed | Rewrite |
+| Useful, but wordy, dense, vague, ambiguously placed, or with a badly formatted link | Rewrite |
 | Anything else | Keep |
 
 Add a comment only when a non-obvious reason is certain from the code or conversation.
@@ -43,15 +43,17 @@ Add a comment only when a non-obvious reason is certain from the code or convers
 2. **Explain why, not what.** Give the reasons, constraints, and trade-offs the code cannot express.
 3. **Leave out the process.** Describe the current code, not its history or what was tried.
 4. **Be brief, precise, and technical.** Name the condition, cause, and effect, not "just in case" or "doesn't work properly".
-5. **Cite primary sources for external causes.** For library bugs or spec constraints, link the official issue, spec, or docs; use permalinks for code. Never include an unverified URL; report the missing source.
-6. **Write public API docs for users.** Cover purpose, parameters, return value, errors, and caveats as relevant, not internals. Here, describing what it does is expected.
-7. **Make the target unambiguous.** Place the comment directly above its target at the same indentation, with a blank line before it and none after. Keep trailing comments to short notes on that line. Put explanations spanning several blocks at the top of the enclosing scope. The project's formatter takes precedence.
-8. **Do not refer to things that may change**, such as line numbers, positions ("the function above"), caller names, counts, or values copied from code. State the underlying condition. Issue links and the version that makes a workaround removable are fine.
-9. **Use annotations where they fit**, following the project's existing tags or else these:
-   - `TODO`: work not done yet
-   - `FIXME`: known defect
-   - `HACK`: workaround, with its reason and, if known, when it can be removed
-   - `NOTE`: constraint or caveat that is easy to miss
+5. **Structure long comments.** Cut first. If several points remain, open with a one-sentence summary, then list one condition, reason, or step per item. Keep a single point as prose.
+6. **Cite primary sources for external causes.** For library bugs or spec constraints, link the official issue, spec, or docs; use permalinks for code. Never include an unverified URL; report the missing source.
+7. **Keep links clickable.** Write the full absolute URL (`https://...`), not a relative path or a shorthand such as `#123`; expand a shorthand only when its target is certain. Put the URL at the end of the comment or on its own line, with no bracket, quote, or punctuation touching it, including full-width ones such as `（）` and `。`. Never wrap a URL across lines. Link syntax such as `{@link https://...}` or Markdown is fine where the project's doc tools render it.
+8. **Write public API docs for users.** Cover purpose, parameters, return value, errors, and caveats as relevant, not internals. Here, describing what it does is expected.
+9. **Make the target unambiguous.** Place the comment directly above its target at the same indentation, with a blank line before it and none after. Keep trailing comments to short notes on that line. Put explanations spanning several blocks at the top of the enclosing scope. The project's formatter takes precedence.
+10. **Do not refer to things that may change**, such as line numbers, positions ("the function above"), caller names, counts, or values copied from code. State the underlying condition. Issue links and the version that makes a workaround removable are fine.
+11. **Use annotations where they fit**, following the project's existing tags or else these:
+    - `TODO`: work not done yet
+    - `FIXME`: known defect
+    - `HACK`: workaround, with its reason and, if known, when it can be removed
+    - `NOTE`: constraint or caveat that is easy to miss
 
 Match the surrounding language, tone, and doc format. Preserve TODOs, issue links, and other facts that are still valid.
 
@@ -102,7 +104,21 @@ Explain why a rule is suppressed:
 // eslint-disable-next-line no-await-in-loop -- the upload API rejects concurrent requests for the same account
 ```
 
-The last two rewrites require a confirmed constraint. Otherwise, keep the original and report that its reason is unclear.
+Break up a dense comment and separate its link:
+
+```ts
+// Before
+// Uploads are split into parts because the API rejects larger requests, and the parts are sent in order since it assigns part numbers on arrival (see https://github.com/example/uploader/issues/123).
+
+// After
+// Upload in ordered parts:
+// - The API rejects larger requests.
+// - The API assigns part numbers on arrival.
+//
+// https://github.com/example/uploader/issues/123
+```
+
+Rewrites that state a constraint require it to be confirmed. Otherwise, keep the original and report that its reason is unclear.
 
 ## 4. Verify and report
 
