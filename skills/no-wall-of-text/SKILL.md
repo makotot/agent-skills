@@ -52,7 +52,7 @@ After:
 >
 > ```
 > Token expires
->  ├ Request A → refreshes → ✅ old token invalid
+>  ├ Request A → ✅ refreshes → old token invalid
 >  └ Request B → uses old token → ❌ logged out
 > ```
 >
